@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Microsoft Scout × OpenClaw — Fenrir Logic</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;700;800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#020409;display:flex;justify-content:center;font-family:'Space Grotesk',sans-serif}
+
+/* A4 = 794 × 1123px */
+.page{
+  width:794px; height:1123px; overflow:hidden;
+  background:linear-gradient(160deg,#0B132B 0%,#0f0c2e 35%,#0D1635 70%,#070C1A 100%);
+  color:#fff; position:relative;
+}
+.page::before{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(0,209,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,209,255,.04) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.glow{position:absolute;top:180px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(99,102,241,.10) 0%,rgba(0,209,255,.05) 40%,transparent 70%);z-index:0;pointer-events:none}
+
+.inner{position:relative;z-index:1;padding:28px 36px 0;display:flex;flex-direction:column;height:100%}
+
+/* ── HEADER ── */
+.top-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;padding:4px 12px;border-radius:50px}
+.pill.indigo{background:rgba(99,102,241,.10);border:1px solid rgba(99,102,241,.30);color:#a5b4fc}
+.pill.cyan{background:rgba(0,209,255,.08);border:1px solid rgba(0,209,255,.28);color:#00D1FF;display:flex;align-items:center;gap:6px}
+.dot{width:5px;height:5px;border-radius:50%;background:#00D1FF;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.title{font-family:'Sora',sans-serif;font-weight:800;font-size:52px;letter-spacing:6px;text-transform:uppercase;line-height:.95;margin-bottom:6px}
+.t-scout{background:linear-gradient(135deg,#fff 30%,#00D1FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.t-x{color:rgba(255,255,255,.2);font-size:38px}
+.t-openclaw{background:linear-gradient(135deg,#6366F1,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:44px}
+.sub{font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:12.5px;color:rgba(255,255,255,.48);line-height:1.5;max-width:700px;margin-bottom:14px}
+
+/* ── ARCH BLOCK ── */
+.arch{background:rgba(13,22,53,.55);border:1px solid #1E2D52;border-radius:12px;padding:14px 18px;margin-bottom:12px;position:relative;overflow:hidden}
+.arch::after{content:'';position:absolute;top:0;right:0;width:180px;height:120px;background:radial-gradient(circle at top right,rgba(99,102,241,.14),transparent 65%);pointer-events:none}
+.arch-head{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#6366F1;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.arch-head::after{content:'';flex:1;height:1px;background:rgba(99,102,241,.22)}
+.layers{display:flex;flex-direction:column;gap:5px}
+.layer{display:flex;align-items:center;gap:10px}
+.lbadge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:rgba(0,0,0,.4);border-radius:5px;padding:3px 8px;width:68px;text-align:center;flex-shrink:0}
+.lbadge.l1{border:1px solid rgba(0,209,255,.35);color:#00D1FF}
+.lbadge.l2{border:1px solid rgba(99,102,241,.40);color:#a5b4fc}
+.lbadge.l3{border:1px solid rgba(0,201,167,.35);color:#00C9A7}
+.lbadge.l4{border:1px solid rgba(99,102,241,.28);color:#c4b5fd}
+.lbar{flex:1;height:30px;border-radius:6px;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:500;gap:8px}
+.lbar.l1{background:rgba(0,209,255,.07);border:1px solid rgba(0,209,255,.18);color:rgba(255,255,255,.80)}
+.lbar.l2{background:rgba(99,102,241,.09);border:1px solid rgba(99,102,241,.22);color:rgba(255,255,255,.80)}
+.lbar.l3{background:rgba(0,201,167,.07);border:1px solid rgba(0,201,167,.18);color:rgba(255,255,255,.80)}
+.lbar.l4{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.16);color:rgba(255,255,255,.80)}
+.lbar .chips{display:flex;gap:5px;margin-left:auto}
+.chip{font-family:'JetBrains Mono',monospace;font-size:9px;padding:1px 6px;border-radius:3px}
+.chip.c{background:rgba(0,209,255,.12);color:#00D1FF;border:1px solid rgba(0,209,255,.25)}
+.chip.i{background:rgba(99,102,241,.12);color:#a5b4fc;border:1px solid rgba(99,102,241,.25)}
+.chip.t{background:rgba(0,201,167,.12);color:#00C9A7;border:1px solid rgba(0,201,167,.25)}
+
+/* ── STATS ── */
+.stats{display:flex;gap:0;border:1px solid rgba(0,209,255,.16);border-radius:10px;overflow:hidden;background:rgba(0,209,255,.02);margin-bottom:12px}
+.si{flex:1;padding:14px 6px;text-align:center;border-right:1px solid rgba(0,209,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0}
+.si:last-child{border-right:none}
+.sv{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;display:block;line-height:1.25;margin-bottom:0}
+.sv.c{background:linear-gradient(135deg,#00D1FF,#00C9A7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sv.i{background:linear-gradient(135deg,#6366F1,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.35);line-height:1.3;display:block}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;flex:1}
+.card{background:#0D1635;border:1px solid #1E2D52;border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;top:0;right:0;width:100px;height:100px;background:radial-gradient(circle at top right,rgba(0,209,255,.08),transparent 65%);pointer-events:none}
+.card.ind::after{background:radial-gradient(circle at top right,rgba(99,102,241,.10),transparent 65%)}
+.card.tea::after{background:radial-gradient(circle at top right,rgba(0,201,167,.09),transparent 65%)}
+.card-full{grid-column:1/-1}
+.cnum{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:9px;letter-spacing:2px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cnum.c{color:#00D1FF} .cnum.c::after{content:'';flex:1;height:1px;background:rgba(0,209,255,.20);max-width:40px}
+.cnum.i{color:#a5b4fc} .cnum.i::after{content:'';flex:1;height:1px;background:rgba(99,102,241,.22);max-width:40px}
+.cnum.t{color:#00C9A7} .cnum.t::after{content:'';flex:1;height:1px;background:rgba(0,201,167,.20);max-width:40px}
+.cnum.w{color:#fbbf24} .cnum.w::after{content:'';flex:1;height:1px;background:rgba(251,191,36,.18);max-width:40px}
+.ctitle{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;color:#fff;margin-bottom:5px}
+.ctext{font-size:11.5px;color:rgba(255,255,255,.52);line-height:1.55}
+.ctext strong{color:rgba(255,255,255,.82);font-weight:500}
+.ctext em{font-style:normal;color:#00D1FF}
+
+/* memory files */
+.mfiles{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.mf{background:rgba(0,0,0,.22);border-radius:5px;padding:5px 8px;border-left:2px solid}
+.mf.a{border-color:#6366F1} .mf.s{border-color:#00C9A7} .mf.m{border-color:#00D1FF} .mf.h{border-color:#f472b6}
+.mf-name{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.65);margin-bottom:1px}
+.mf-desc{font-size:10px;color:rgba(255,255,255,.35)}
+
+/* m365 mini grid */
+.m365{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.m365i{background:rgba(0,0,0,.22);border:1px solid #1E2D52;border-radius:6px;padding:6px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.45)}
+.m365i .ico{font-size:14px;display:block;margin-bottom:2px}
+
+/* audit */
+.audit{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.ai{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.18);border-radius:6px;padding:5px 9px}
+.adot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.adot.ok{background:#00C9A7;box-shadow:0 0 5px #00C9A7}
+.adot.chk{background:#6366F1;box-shadow:0 0 5px #6366F1;animation:pulse 1.5s infinite}
+.atext{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.50);flex:1}
+.abadge{font-family:'JetBrains Mono',monospace;font-size:8px;padding:1px 6px;border-radius:3px}
+.abadge.ok{background:rgba(0,201,167,.14);color:#00C9A7;border:1px solid rgba(0,201,167,.28)}
+.abadge.pr{background:rgba(99,102,241,.14);color:#a5b4fc;border:1px solid rgba(99,102,241,.28)}
+
+/* verdict */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.vcard{border-radius:7px;padding:9px 11px;background:rgba(0,0,0,.18)}
+.vcard.pro{border:1px solid rgba(0,201,167,.28)} .vcard.con{border:1px solid rgba(251,191,36,.22)}
+.vlabel{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.vcard.pro .vlabel{color:#00C9A7} .vcard.con .vlabel{color:#fbbf24}
+.vcard ul{list-style:none}
+.vcard ul li{font-size:10.5px;color:rgba(255,255,255,.50);padding:1px 0;display:flex;gap:5px;align-items:flex-start}
+.vcard.pro li::before{content:'+';color:#00C9A7;font-weight:700;flex-shrink:0}
+.vcard.con li::before{content:'△';color:#fbbf24;font-size:9px;flex-shrink:0}
+
+/* scores */
+.scores{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.srow{display:flex;align-items:center;gap:8px}
+.slabel{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.50);width:110px;flex-shrink:0}
+.strack{flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.sfill{height:100%;border-radius:3px}
+.sfill.c{background:linear-gradient(90deg,#00D1FF,#00C9A7)}
+.sfill.i{background:linear-gradient(90deg,#6366F1,#a5b4fc)}
+.sval{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10px;color:#00D1FF;width:28px;text-align:right;flex-shrink:0}
+
+/* quote */
+.quote{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.20);border-left:2px solid #6366F1;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:10px;font-family:'Space Grotesk',sans-serif}
+.qtext{font-style:italic;font-size:11px;color:rgba(255,255,255,.65);line-height:1.55;margin-bottom:4px}
+.qattr{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;color:rgba(255,255,255,.30);text-transform:uppercase}
+
+/* ── FOOTER ── */
+.footer{background:rgba(0,209,255,.04);border-top:1px solid rgba(0,209,255,.15);padding:10px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fstats{display:flex;gap:24px}
+.fstat{text-align:center}
+.fv{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:#00D1FF;display:block}
+.fl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28)}
+.fdiv{width:1px;height:36px;background:rgba(0,209,255,.18)}
+.fbrand{text-align:right}
+.bname{font-family:'Sora',sans-serif;font-size:16px;line-height:1;margin-bottom:1px}
+.bname .fen{font-weight:800;color:#fff;letter-spacing:2px}
+.bname .log{font-weight:300;color:#00D1FF}
+.burl{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(0,209,255,.60);display:block}
+.bmail{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.28);display:block}
+.fmini{display:flex;align-items:center;gap:3px}
+.fn{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,209,255,.30);display:flex;align-items:center;justify-content:center;font-size:9px}
+.fl2{width:10px;height:1px;background:rgba(0,209,255,.35)}
+.fsrc{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.25);text-align:center}
+.fsrc span{display:block;color:rgba(0,209,255,.42);margin-bottom:1px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="glow"></div>
+  <div class="inner">
+
+    <!-- HEADER -->
+    <div class="top-row">
+      <div class="pill indigo"><span style="width:5px;height:5px;border-radius:50%;background:#6366F1;box-shadow:0 0 6px #6366F1;animation:pulse 2s infinite;display:inline-block"></span> ✦ FENRIR LOGIC · ENGENHARIA DE AGENTE</div>
+      <div class="pill cyan"><span class="dot"></span> MICROSOFT BUILD 2026</div>
+    </div>
+
+    <div class="title">
+      <span class="t-scout">SCOUT</span> <span class="t-x">×</span> <span class="t-openclaw">OPENCLAW</span>
+    </div>
+    <div class="sub">O Microsoft Scout é o primeiro agente autónomo integrado ao M365, construído sobre o framework OpenClaw para gerir tarefas, calendários e comunicações de forma autónoma e adaptativa.</div>
+
+    <!-- ARCHITECTURE -->
+    <div class="arch">
+      <div class="arch-head">🏗️ ARQUITECTURA OPENCLAW — 4 CAMADAS</div>
+      <div class="layers">
+        <div class="layer"><div class="lbadge l1">LAYER 1</div><div class="lbar l1"><span>🔌</span><span><strong>Gateway</strong> — Ligações seguras, normalização de dados</span><div class="chips"><span class="chip c">Outlook</span><span class="chip c">Teams</span><span class="chip c">Browser</span></div></div></div>
+        <div class="layer"><div class="lbadge l2">LAYER 2</div><div class="lbar l2"><span>🧠</span><span><strong>Agent Runtime</strong> — Motor de raciocínio, orquestração + LLM</span><div class="chips"><span class="chip i">GPT-4o</span><span class="chip i">Reasoning</span></div></div></div>
+        <div class="layer"><div class="lbadge l3">LAYER 3</div><div class="lbar l3"><span>🛠️</span><span><strong>Skills System</strong> — Skills TypeScript/WASM pré-construídas + custom</span><div class="chips"><span class="chip t">700+ Skills</span><span class="chip t">MCP</span></div></div></div>
+        <div class="layer"><div class="lbadge l4">LAYER 4</div><div class="lbar l4"><span>💾</span><span><strong>Memory Layer</strong> — SQLite · LMDB · Markdown files · Grafos de contexto</span><div class="chips"><span class="chip i">Persistente</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="si"><span class="sv c">Always-On</span><span class="sl">Agente 24/7</span></div>
+      <div class="si"><span class="sv i">700+</span><span class="sl">ClawHub Skills</span></div>
+      <div class="si"><span class="sv c">Entra ID</span><span class="sl">Gov. Identidade</span></div>
+      <div class="si"><span class="sv i">4 Camadas</span><span class="sl">Arquitectura</span></div>
+      <div class="si"><span class="sv c">Frontier</span><span class="sl">Early Access</span></div>
+    </div>
+
+    <!-- PANELS GRID -->
+    <div class="grid">
+
+      <!-- 01 O que é -->
+      <div class="card ind">
+        <div class="cnum i">01 — DEFINIÇÃO</div>
+        <div class="ctitle">🤖 O que é o Microsoft Scout</div>
+        <div class="ctext">Lançado no <strong>Build 2026</strong>, baseado no framework <em>OpenClaw</em>. Agente com <strong>identidade persistente</strong> e nome personalizável. Requer <strong>GitHub Copilot</strong> + Programa <strong>Frontier</strong>. Opera em cloud, desktop e browser.</div>
+      </div>
+
+      <!-- 02 Memória -->
+      <div class="card ind">
+        <div class="cnum i">02 — MEMÓRIA</div>
+        <div class="ctitle">🧠 Sistema Markdown + Grafos</div>
+        <div class="ctext">Ficheiros persistentes no workspace do agente + grafo dirigido para contexto de longo prazo sem overflow.</div>
+        <div class="mfiles">
+          <div class="mf a"><div class="mf-name">AGENTS.md</div><div class="mf-desc">Config. agente</div></div>
+          <div class="mf s"><div class="mf-name">SOUL.md</div><div class="mf-desc">Personalidade</div></div>
+          <div class="mf m"><div class="mf-name">MEMORY.md</div><div class="mf-desc">Factos l/prazo</div></div>
+          <div class="mf h"><div class="mf-name">HEARTBEAT.md</div><div class="mf-desc">Tarefas proact.</div></div>
+        </div>
+      </div>
+
+      <!-- 03 M365 -->
+      <div class="card tea">
+        <div class="cnum t">03 — INTEGRAÇÃO M365</div>
+        <div class="ctitle">🔗 Cloud + Desktop + Browser</div>
+        <div class="ctext">Acesso nativo a todos os dados do utilizador no ecossistema Microsoft.</div>
+        <div class="m365">
+          <div class="m365i"><span class="ico">📧</span>Outlook</div>
+          <div class="m365i"><span class="ico">💬</span>Teams</div>
+          <div class="m365i"><span class="ico">📅</span>Calendar</div>
+          <div class="m365i"><span class="ico">☁️</span>OneDrive</div>
+          <div class="m365i"><span class="ico">📋</span>SharePoint</div>
+          <div class="m365i"><span class="ico">🌐</span>Browser</div>
+          <div class="m365i"><span class="ico">👤</span>Contacts</div>
+          <div class="m365i"><span class="ico">🔌</span>MCP</div>
+        </div>
+      </div>
+
+      <!-- 04 Segurança -->
+      <div class="card">
+        <div class="cnum w">04 — SEGURANÇA</div>
+        <div class="ctitle">🛡️ Policy Conformance System</div>
+        <div class="ctext">Resposta ao incidente OpenClaw. Cada verificação produz <strong>audit trail</strong> automático.</div>
+        <div class="audit">
+          <div class="ai"><div class="adot ok"></div><div class="atext">Entra ID governado · credenciais scoped</div><div class="abadge ok">PASS</div></div>
+          <div class="ai"><div class="adot ok"></div><div class="atext">Credenciais redactadas de logs</div><div class="abadge ok">PASS</div></div>
+          <div class="ai"><div class="adot chk"></div><div class="atext">Policy check → audit trail contínuo</div><div class="abadge pr">LIVE</div></div>
+        </div>
+      </div>
+
+      <!-- 05 Scores + Veredicto -->
+      <div class="card card-full" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div class="cnum c">05 — AVALIAÇÃO TÉCNICA</div>
+          <div class="ctitle">🔬 Pontuação</div>
+          <div class="scores">
+            <div class="srow"><div class="slabel">Arquitectura</div><div class="strack"><div class="sfill c" style="width:90%"></div></div><div class="sval">9/10</div></div>
+            <div class="srow"><div class="slabel">Integração M365</div><div class="strack"><div class="sfill i" style="width:95%"></div></div><div class="sval">9.5</div></div>
+            <div class="srow"><div class="slabel">Segurança</div><div class="strack"><div class="sfill c" style="width:80%"></div></div><div class="sval">8/10</div></div>
+            <div class="srow"><div class="slabel">Acessibilidade</div><div class="strack"><div class="sfill i" style="width:55%"></div></div><div class="sval">5.5</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="cnum t">06 — PRO & CONTRA</div>
+          <div class="vgrid" style="margin-top:0">
+            <div class="vcard pro">
+              <div class="vlabel">✅ Pontos Fortes</div>
+              <ul>
+                <li>700+ skills battle-tested</li>
+                <li>Memória em grafos</li>
+                <li>Integração M365 total</li>
+                <li>Audit trail automático</li>
+              </ul>
+            </div>
+            <div class="vcard con">
+              <div class="vlabel">△ Atenção</div>
+              <ul>
+                <li>Frontier + Copilot obrigatório</li>
+                <li>Só EUA em preview</li>
+                <li>Lock-in Microsoft</li>
+                <li>Historial OpenClaw</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+
+    <!-- QUOTE -->
+    <div class="quote">
+      <div class="qtext">"People are codifying those patterns into memories and skills that persist in their agent. Then the agent becomes more capable, better understanding you and gaining more agency."</div>
+      <div class="qattr">— Omar Shahine · VP Microsoft Scout · Build 2026</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="fstats">
+        <div class="fstat"><span class="fv">Jun 2026</span><span class="fl">Lançamento</span></div>
+        <div class="fstat"><span class="fv">700+</span><span class="fl">Skills</span></div>
+        <div class="fstat"><span class="fv">4</span><span class="fl">Camadas</span></div>
+      </div>
+      <div class="fmini">
+        <div class="fn">🧠</div><div class="fl2"></div>
+        <div class="fn">⚡</div><div class="fl2"></div>
+        <div class="fn">🛡️</div>
+      </div>
+      <div class="fsrc"><span>Fontes</span>TechCrunch · Microsoft Blog · Build 2026</div>
+      <div class="fdiv"></div>
+      <div class="fbrand">
+        <div class="bname"><span class="fen">FENRIR</span> <span class="log">Logic</span></div>
+        <span class="burl">www.fenrirlogic.com</span>
+        <span class="bmail">contacto@fenrirlogic.com</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
